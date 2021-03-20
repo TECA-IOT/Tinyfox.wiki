@@ -1,4 +1,4 @@
-## class declaration
+## class declaration ( TinySigfox.h )
 template <class M,class DBG > class Tiny
 
 {
