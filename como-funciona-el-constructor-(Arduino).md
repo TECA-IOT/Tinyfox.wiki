@@ -7,7 +7,7 @@ ambos puertos puede ser, HardwareSerial, SoftwareSerial, o SerialUSB, en cualqui
 para ofrecer la mayor flexibilidad la librería usa un class template, es decir nos permite configurar una combinación diferente de puertos en cada sketch sin tener que modificar el código fuente de la librería.
 
 ## class declaration ( TinySigfox.h )
-el objeto tiny esta declarao de la siguiente manera:
+el objeto tiny esta declarado de la siguiente manera:
 
 `template <class M,class DBG > class Tiny`
 
@@ -17,6 +17,16 @@ el objeto tiny esta declarao de la siguiente manera:
 
 `   Tiny (M *modulo,DBG *dbg, uint8_t _rst_ws=12,bool _dbgMode=false );....`
 
+donde M es el puerto que se usara para el MODULO wisol y DBG es el puerto para imprimir información de debuging
+
 
 ## object declaration
 `Tiny<HardwareSerial,HardwareSerial> wisol(&Serial2,&Serial3,PA1,false);`
+
+el en sketch especificamos el la clase que tendran M y DBG, en este caso ambos sera hardware serial
+
+## ejemplos
+un buen ejemplo es el Arduino leonardo ya que posee un Serial por USB, un HardwareSerial en los pines 0 y 1, y por ultimo nos permite declarar SoftwareSerial en ciertos pines digitales.
+
+`Tiny<HardwareSerial,Serial_> wisol(&Serial1,&Serial,12,false);`
+en este ejemplo usamos el puerto serial por hardware, pines 0 y 1, para la comunicación con el MODULO. Serial1 es el unido Hardware serial del leonardo
