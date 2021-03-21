@@ -26,7 +26,15 @@ donde M es el puerto que se usara para el MODULO wisol y DBG es el puerto para i
 el en sketch especificamos el la clase que tendran M y DBG, en este caso ambos sera hardware serial
 
 ## ejemplos
-un buen ejemplo es el Arduino leonardo ya que posee un Serial por USB, un HardwareSerial en los pines 0 y 1, y por ultimo nos permite declarar SoftwareSerial en ciertos pines digitales.
+un buen ejemplo es el Arduino leonardo ya que posee un Serial por USB, un HardwareSerial y por ultimo nos permite declarar SoftwareSerial en ciertos pines digitales.
 
 `Tiny<HardwareSerial,Serial_> wisol(&Serial1,&Serial,12,false);`
-en este ejemplo usamos el puerto serial por hardware, pines 0 y 1, para la comunicación con el MODULO. Serial1 es el unido Hardware serial del leonardo
+en este ejemplo usamos el puerto serial por hardware, pines 0 y 1, para la comunicación con el MODULO. `Serial1` es el unico `HardwareSerial` del leonardo
+
+el debug se hara por medio del la conexion USB, que en el leonardo es el `Serial` que pertenece a la clase `Serial_`
+
+
+`SoftwareSerial mySerial(10, 14);`
+`Tiny<SoftwareSerial,Serial_> wisol(&mySerial,&Serial,3,true);`
+en este caso el modulo sera controlado por medio de un `SoftwareSerial` en los pines 10 y 14. se le declara como `mySerial`
+el debug se hara por medio del la conexion USB, que en el leonardo es el `Serial` que pertenece a la clase `Serial_`
