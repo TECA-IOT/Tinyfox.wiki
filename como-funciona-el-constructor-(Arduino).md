@@ -43,3 +43,5 @@ microcontrolaores basados en ARM poseen múltiples HardwareSerial
 ### `Tiny<HardwareSerial,HardwareSerial> wisol(&Serial2,&Serial,3,true);` DUE
 * usando uno de los hardwareSerial para el MODULO y el `Serial` para debug. 
 * en el Arduino DUE el primer HardwareSerial tiene un adaptador usb (Programming Port)
+# advance debuging
+una técnica para verificar como de comporta tu código al recibir un downlink es simular el MODULO con una segunda terminal serial e injertar las respuestas del downlink manualmente. para esto se puede usar un FTDI, o en el caso el Arduino DUE, dos cables usb: `Tiny<HardwareSerial,Serial_> wisol(&Serial,&SerialUSB,3,true);`
