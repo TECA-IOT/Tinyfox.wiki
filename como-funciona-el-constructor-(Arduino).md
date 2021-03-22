@@ -38,8 +38,8 @@ microcontrolaores basados en ARM poseen múltiples HardwareSerial
 * el esp32 permite configurar el hardwareSerial en cualquier pin.
 * para cambiar la configuración de pines del Serial2 hay que re-escribir la configuración con `wisol.Modulo->begin(baud_ws,SERIAL_8N1,18,19, false, 20000UL);//usando pin Rx=18 y pin Tx=19` inmediatamente después de llamar a `wisol.begin(9600);`
 ### `Tiny<HardwareSerial,Serial_> wisol(&Serial2,&SerialUSB,3,true);` DUE
-* usando uno de los hardwareSerial para el MODULO y el SerialUSB para debug. 
+* usando uno de los hardwareSerial para el MODULO y el `SerialUSB` para debug. 
 * el arduino DUE posee un serial por USB (Native Port)
 ### `Tiny<HardwareSerial,HardwareSerial> wisol(&Serial2,&Serial,3,true);` DUE
-* usando uno de los hardwareSerial para el MODULO y el Serial para debug. 
+* usando uno de los hardwareSerial para el MODULO y el `Serial` para debug. 
 * en el Arduino DUE el primer HardwareSerial tiene un adaptador usb (Programming Port)
