@@ -30,3 +30,10 @@ la frecuencia de modulación es de 20Mhz. se recomienda usar un filtro de paso b
 para apagar el DAC usar el comando `AT:DAC=OFF`
 
 # ADC
+el modulo Tinyfox posee un ADC,Analog to Digital  Converter, que puede leer los pine P0, P1, P2, P3
+## Habilitar salida del DAC
+para activar el Px se usa el comando `AT:Px=A`. x = 0,1,2,3.
+## lectura ADC
+para medir el voltaje aplicado a un pin se usa `AT:ADC Px`
+
+la respuesta esta en escala de 0 a 1 voltios
