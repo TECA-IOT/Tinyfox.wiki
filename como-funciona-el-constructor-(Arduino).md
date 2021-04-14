@@ -25,10 +25,10 @@ un buen ejemplo es el Arduino leonardo ya que posee un Serial por USB, un Hardwa
 ### `Tiny<HardwareSerial,Serial_> wisol(&Serial1,&Serial,12,false);`
 * en este ejemplo usamos el puerto serial por hardware, pines 0 y 1, para la comunicación con el MODULO. `Serial1` es el único `HardwareSerial` del leonardo
 * el debug se hara por medio del la conexión USB, que en el leonardo es el `Serial` que pertenece a la clase `Serial_`
-### `SoftwareSerial mySerial(10, 14);` `Tiny<SoftwareSerial,Serial_> wisol(&mySerial,&Serial,3,true);`
+### `SoftwareSerial mySerial(10, 9);` `Tiny<SoftwareSerial,Serial_> wisol(&mySerial,&Serial,3,true);`
 * en este caso el modulo sera controlado por medio de un `SoftwareSerial` en los pines 10 y 14. se le declara como `mySerial`
 * el debug se hara por medio del la conexion USB, que en el leonardo es el `Serial` que pertenece a la clase `Serial_`
-### `SoftwareSerial mySerial(10, 14);` `Tiny<SoftwareSerial,HardwareSerial> wisol(&mySerial,&Serial1,3,true);`
+### `SoftwareSerial mySerial(10, 9);` `Tiny<SoftwareSerial,HardwareSerial> wisol(&mySerial,&Serial1,3,true);`
 * en caso que estemos trabajando con deepsleep no es recomendable hacer debuging por medio del usb, sino por un pin digital.
 
 microcontrolaores basados en ARM poseen múltiples HardwareSerial
