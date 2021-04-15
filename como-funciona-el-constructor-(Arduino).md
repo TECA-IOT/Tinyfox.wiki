@@ -1,6 +1,8 @@
 <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/uno_tinyfox_bb.png" width="400">
 
 <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/Leonardo_tinyfox_bb.png" width="400">
+
+
 la librería necesita un puerto serial/uart para comunicarse con el modulo wisol (MODULO)
 
 también ofrece un puerto para debugging (_DBG), si no se dispone de mas puertos, se puede declarar el objeto tiny con el mismo puerto serial para el MODULO y el _DBG y poner el _bg_mode a false.
@@ -66,20 +68,23 @@ un buen ejemplo es el Arduino leonardo ya que posee un Serial por USB, un Hardwa
 * el esp826632 puede usar softwareserial en cualquier pin.
 
 ### Arduino Due  | USB nativo + HardwareSerial
-* <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/due_hardware_tinyfox_bb.png" width="400">
+* <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/due_nat_hardware_tinyfox_bb.png" width="400">
 * `Tiny<HardwareSerial,Serial_> wisol(&Serial2,&SerialUSB,3,true);` DUE
 * usando uno de los hardwareSerial para el MODULO y el `SerialUSB` para debug. 
 * el arduino DUE posee un serial por USB (Native Port)
 
 ### Arduino Due  | HardwareSerial (programming port) + HardwareSerial
-* <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/due_hardware_tinyfox_bb.png" width="400">
+* <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/due_prog_hardware_tinyfox_bb.png" width="400">
 * `Tiny<HardwareSerial,HardwareSerial> wisol(&Serial2,&Serial,3,true);` DUE
 * usando uno de los hardwareSerial para el MODULO y el `Serial` para debug. 
 * en el Arduino DUE el primer HardwareSerial tiene un adaptador usb (Programming Port)
 
 ### advance debugging | USB nativo + HardwareSerial (programming port)
 * <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/due_debug_tinyfox_bb.png" width="400">
-una técnica para verificar como de comporta tu código al recibir un downlink es simular el MODULO con una segunda terminal serial e inyectar las respuestas del downlink manualmente. para esto se puede usar un FTDI, o en el caso el Arduino DUE, dos cables USB: `Tiny<HardwareSerial,Serial_> wisol(&Serial,&SerialUSB,3,true);`
+* una técnica para verificar como de comporta tu código al recibir un downlink es simular el MODULO con una segunda terminal serial e inyectar las respuestas del downlink manualmente. para esto se puede usar un FTDI, o en el caso el Arduino DUE, dos cables USB: `Tiny<HardwareSerial,Serial_> wisol(&Serial,&SerialUSB,3,true);`
+
+* <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/leonardo_debug_tinyfox_bb.png" width="400">
+
 
 # si haz probado la librería con éxito en otro hardware por favor deja una nota en las ISSUES del proyecto para agregarlo a la lisa de tarjetas compatibles.
 igualmente si tienes problemas para compilar esta libreria en otro hardware dejanos una nota
