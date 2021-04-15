@@ -13,7 +13,8 @@ el objeto tiny esta declarado de la siguiente manera:
 template <class M,class DBG > class Tiny
 {
   public:
-   Tiny (M *modulo,DBG *dbg, uint8_t _rst_ws=12,bool _dbgMode=false );....```
+   Tiny (M *modulo,DBG *dbg, uint8_t _rst_ws=12,bool _dbgMode=false );....
+```
 
 donde M es el puerto que se usara para el MODULO wisol y DBG es el puerto para imprimir información de debugging
 
