@@ -1,4 +1,6 @@
 <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/uno_tinyfox_bb.png" width="400">
+
+<img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/Leonardo_tinyfox_bb.png" width="400">
 la librería necesita un puerto serial/uart para comunicarse con el modulo wisol (MODULO)
 
 también ofrece un puerto para debugging (_DBG), si no se dispone de mas puertos, se puede declarar el objeto tiny con el mismo puerto serial para el MODULO y el _DBG y poner el _bg_mode a false.
@@ -27,7 +29,7 @@ el en sketch especificamos el la clase que tendrán M y DBG, en este caso ambos 
 
 ### Leonardo | USB nativo + HardwareSerial
 un buen ejemplo es el Arduino leonardo ya que posee un Serial por USB, un HardwareSerial y por ultimo nos permite declarar SoftwareSerial en ciertos pines digitales.
-* <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/Leonardo_tinyfox_bb.png" width="400">
+* <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/leonardo_tinyfox_bb.png" width="400">
 * `Tiny<HardwareSerial,Serial_> wisol(&Serial1,&Serial,12,false);`
 * en este ejemplo usamos el puerto serial por hardware, pines 0 y 1, para la comunicación con el MODULO. `Serial1` es el único `HardwareSerial` del leonardo
 * el debug se hara por medio del la conexión USB, que en el leonardo es el `Serial` que pertenece a la clase `Serial_`
@@ -76,6 +78,7 @@ un buen ejemplo es el Arduino leonardo ya que posee un Serial por USB, un Hardwa
 * en el Arduino DUE el primer HardwareSerial tiene un adaptador usb (Programming Port)
 
 ### advance debugging | USB nativo + HardwareSerial (programming port)
+* <img src="https://github.com/TECA-IOT/Tinyfox/blob/main/images/due_debug_tinyfox_bb.png" width="400">
 una técnica para verificar como de comporta tu código al recibir un downlink es simular el MODULO con una segunda terminal serial e inyectar las respuestas del downlink manualmente. para esto se puede usar un FTDI, o en el caso el Arduino DUE, dos cables USB: `Tiny<HardwareSerial,Serial_> wisol(&Serial,&SerialUSB,3,true);`
 
 # si haz probado la librería con éxito en otro hardware por favor deja una nota en las ISSUES del proyecto para agregarlo a la lisa de tarjetas compatibles.
